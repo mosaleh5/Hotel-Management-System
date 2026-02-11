@@ -25,7 +25,6 @@ using System.Reflection;
 using Hangfire;
 
 using Application.Services;
-using Infrastructure.BackgroundServices;
 using Infrastructure.Services;
 
 namespace Presentation.Extensions

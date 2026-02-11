@@ -13,7 +13,7 @@ namespace Presentation.Controllers
   
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
+    [Authorize()]
     public class ReservationController : ControllerBase
     {
         private readonly IReservationService _reservationService;
@@ -61,11 +61,10 @@ namespace Presentation.Controllers
             var viewModel = _mapper.Map<ReservationResponseViewModel>(serviceResult.Data);
             viewModel.GetDetailsUrl = locationUrl ?? string.Empty;
 
-            // 5. Set REST headers
             Response.Headers.Location = locationUrl;
             Response.StatusCode = StatusCodes.Status201Created;
 
-            // 6. Return ResponseViewModel (same as UserController)
+           
             return ResponseViewModel<ReservationResponseViewModel>.Success(
                 viewModel,
                 serviceResult.Message);
@@ -94,7 +93,7 @@ namespace Presentation.Controllers
                 action: nameof(GetReservationById),
                 values: new { id = serviceResult.Data.Id }) ?? string.Empty;
 
-            // 4. Return ResponseViewModel (same as UserController)
+       
             return ResponseViewModel<ReservationResponseViewModel>.Success(
                 viewModel,
                 serviceResult.Message);

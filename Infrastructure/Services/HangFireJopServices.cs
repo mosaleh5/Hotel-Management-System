@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Application.Interfaces;
 
 using Hangfire;
-namespace Infrastructure.BackgroundServices
+namespace Infrastructure.Services
 {
     
 

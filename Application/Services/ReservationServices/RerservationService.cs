@@ -56,14 +56,16 @@ namespace Application.Services.ReservationServices
             if (!validationResult.IsValid)
                 return ResponseDto<ReservationResponseDto>.ValidaitonFail(validationResult);
 
-            var availabilityCheck = await ValidateRoomAvailability(reservationDto);
-            if (availabilityCheck != null)
-                return availabilityCheck;
-
             var room = await GetRoomById(reservationDto.RoomId);
             if (room == null)
                 return ResponseDto<ReservationResponseDto>.Fail(ErrorCode.RoomNotFound,
                     "The room is currently not available for booking.");
+
+            var availabilityCheck = await ValidateRoomAvailability(reservationDto);
+            if (availabilityCheck != null)
+                return availabilityCheck;
+
+          
 
             var reservation = await CreateReservationEntity(reservationDto, room);
             await SaveReservationAndUpdateRoom(reservation, room);

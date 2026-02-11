@@ -17,11 +17,8 @@ namespace Domain.Models
         public ReservationStatusCode ReservationStatusId { get; set; }
         public ReservationStatus ReservationStatus { get; set; } = null!;
 
-        /// <summary>
-        /// Payments related to this reservation
-        /// A reservation can have multiple payment attempts
-        /// </summary>
-        public virtual ICollection<Payment> Payments { get; set; } = new List<Payment>();
+  
+        public virtual ICollection<Payment> Payments { get; set; } = new HashSet<Payment>();
 
 
         // ==================== Status & Timestamps ====================
@@ -41,7 +38,6 @@ namespace Domain.Models
 
         public DateTime? CheckedOutAt { get; set; }
 
-        // ==================== Cancellation Info ====================
 
         
         public virtual ReservationCancellation? Cancellation { get; set; }

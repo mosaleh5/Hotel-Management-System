@@ -53,7 +53,7 @@ namespace HotelDemo.Persistence
                 fk.DeleteBehavior = DeleteBehavior.Restrict;
             }
 
-
+          
             base.OnModelCreating(modelBuilder);
         }
 
