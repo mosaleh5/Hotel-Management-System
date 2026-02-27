@@ -1,4 +1,5 @@
 ﻿using Application.Dtos.User;
+using Application.Helper;
 using Application.Interfaces;
 using Application.Services;
 using Application.Services.FacilityServices;
@@ -27,7 +28,8 @@ namespace Application
             services.AddScoped<IFacilityService, FacilityService>();
             services.AddScoped<IFeedbackService, FeedbackService>();
             services.AddScoped<IRoomOfferService, RoomOfferService>();
-
+            services.AddScoped<CurrentUser>();
+            services.AddScoped<CustomerContext>();
             services.AddAutoMapper(cfg =>
             {
             }, Assembly.GetExecutingAssembly());

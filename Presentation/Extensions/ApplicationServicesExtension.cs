@@ -60,7 +60,6 @@ namespace Presentation.Extensions
             {
                  typeof(Program).Assembly,
                  typeof(IApplicationMarker).Assembly,
-                 typeof(IPresentationMarker).Assembly
             });
 
             services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
@@ -87,29 +86,16 @@ namespace Presentation.Extensions
 
             });
 
-            services.AddInfrastructure();
-            services.AddApplication();
-
-            services.AddAutoMapper(
-            typeof(IApplicationMarker).Assembly,
-            typeof(IPresentationMarker).Assembly
-            );
-           
-            services.AddValidatorsFromAssembly(typeof(Program).Assembly);
-
-
-            services.AddHangfire(config => config.UseSqlServerStorage(connectionString));
-
-
-            services.AddHangfireServer();
-
-
-           services.AddScoped<IBackgroundJobService, HangfireJobService>();
-            services.AddScoped<CurrentUser>();
-            services.AddScoped<CustomerContext>();
-
-            services.AddScoped<IStripePaymentService, StripePaymentService>();
-            services.AddHttpContextAccessor();
+            services.AddInfrastructure()
+                .AddApplication()
+                .AddAutoMapper
+                (
+                     typeof(IApplicationMarker).Assembly,
+                     typeof(IPresentationMarker).Assembly
+                ).AddValidatorsFromAssembly(typeof(Program).Assembly)
+                .AddHangfire(config => config.UseSqlServerStorage(connectionString))
+                .AddHangfireServer()
+                .AddHttpContextAccessor();
 
           
         }
